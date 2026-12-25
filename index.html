@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Modern Pavilion — Scroll-Driven 3D Experience</title>
+  <meta name="description" content="Interactive scroll-driven 3D architectural landing page built with Scroll-World Landing Studio — keyframe-tuned H.264 scrubbing, zero WebGL runtime, mobile-optimized." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0f15'/%3E%3Crect x='7' y='9' width='18' height='4' rx='1.5' fill='%23d8a46f'/%3E%3Crect x='9' y='16' width='14' height='7' rx='1.5' fill='none' stroke='%23f5f2ea' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Architectural dark-gallery theme cleanly overriding @layer sw defaults */
+    :root, .sw-root {
+      --sw-bg: #0c0f15;
+      --sw-ink: #f5f2ea;
+      --sw-ink-soft: #a9a49b;
+      --sw-accent: #d8a46f;
+      --sw-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --sw-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    html, body {
+      background: #0c0f15;
+      color: #f5f2ea;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Refined left editorial scrim: keeps typography razor-sharp while leaving the right 65% glowing pavilion crystal clear */
+    .sw-copylayer::before {
+      width: min(54vw, 700px);
+      background: linear-gradient(
+        90deg,
+        rgba(10, 13, 19, 0.88) 0%,
+        rgba(10, 13, 19, 0.62) 38%,
+        rgba(10, 13, 19, 0.22) 68%,
+        transparent 100%
+      );
+    }
+
+    .sw-copy {
+      top: clamp(118px, 23vh, 210px);
+      width: min(40vw, 460px);
+    }
+
+    .sw-copy__num {
+      color: rgba(216, 164, 111, 0.85);
+      letter-spacing: 0.18em;
+    }
+
+    .sw-copy__eyebrow {
+      margin-top: 12px;
+      letter-spacing: 0.2em;
+      font-size: 0.74rem;
+    }
+
+    .sw-copy__title {
+      font-size: clamp(1.95rem, 3.45vw, 3.05rem);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .sw-copy__body {
+      margin-top: 14px;
+      color: rgba(245, 242, 234, 0.86);
+      font-size: clamp(0.95rem, 1.12vw, 1.05rem);
+      line-height: 1.58;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .sw-copy__tags {
+      margin-top: 18px;
+    }
+
+    .sw-copy__cta {
+      margin-top: 22px;
+    }
+
+    /* Dark glassmorphism top nav & high-contrast CTA buttons */
+    .sw-brand__mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #e5b885, #a9713d);
+      box-shadow: 0 4px 16px rgba(216, 164, 111, 0.35);
+    }
+
+    .sw-brand__name {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+    }
+
+    .sw-nav {
+      background: rgba(14, 18, 26, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .sw-nav__item {
+      color: rgba(245, 242, 234, 0.74);
+      font-weight: 500;
+    }
+
+    .sw-nav__item:hover {
+      color: #ffffff;
+    }
+
+    .sw-nav__item.is-active {
+      color: #0e1116;
+      background: var(--sw-accent);
+      font-weight: 600;
+    }
+
+    .sw-topcta {
+      color: #0e1116;
+      background: #f5f2ea;
+      font-size: 0.84rem;
+      padding: 9px 18px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .sw-topcta:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .sw-copy__tags li {
+      color: #f2dec6;
+      background: rgba(216, 164, 111, 0.14);
+      border: 1px solid rgba(216, 164, 111, 0.34);
+      backdrop-filter: blur(8px);
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    .sw-btn--primary {
+      color: #0e1116;
+      background: var(--sw-accent);
+      box-shadow: 0 8px 28px rgba(216, 164, 111, 0.28);
+    }
+
+    .sw-btn--primary:hover {
+      background: #e6b884;
+    }
+
+    .sw-btn--ghost {
+      color: #f5f2ea;
+      border: 1.5px solid rgba(245, 242, 234, 0.32);
+      background: rgba(14, 18, 26, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .sw-route__label {
+      color: #f5f2ea;
+      background: rgba(14, 18, 26, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .sw-hint {
+      color: rgba(245, 242, 234, 0.76);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .sw-hint i {
+      border-color: rgba(245, 242, 234, 0.42);
+    }
+
+    .sw-scene__video, .sw-scene__still {
+      object-position: center center;
+    }
+
+    @media (max-width: 860px) {
+      .sw-copylayer::before {
+        width: 100%;
+        height: 58%;
+        top: auto;
+        bottom: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(10, 13, 19, 0.92) 8%,
+          rgba(10, 13, 19, 0.68) 48%,
+          transparent 100%
+        );
+      }
+      .sw-copy {
+        top: auto;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Modern Pavilion', href: '#top' },
+      cta: { label: 'GitHub Repo', href: 'https://github.com/hoangkts/scroll-world-landing' },
+      hint: 'Scroll to fly through',
+      diveScroll: 1.45,
+      connScroll: 0.95,
+      crossfade: 0.10,
+      atmosphere: false,
+      sections: [
+        {
+          id: 'approach',
+          label: 'Approach',
+          still: 'assets/approach.webp',
+          clip: 'assets/vid/approach.mp4',
+          clipMobile: 'assets/vid/approach-m.mp4',
+          accent: '#d8a46f',
+          scroll: 1.5,
+          linger: 0.25,
+          eyebrow: 'Scroll-World Architectural Demo',
+          title: 'Modern Pavilion — Scroll-Driven 3D Experience',
+          body: 'A cantilevered cliffside sanctuary choreographed into a frame-accurate, 60fps scroll-scrubbed web journey.',
+          tags: ['Keyframe-Tuned H.264', 'Zero WebGL Runtime', 'Mobile Optimized']
+        },
+        {
+          id: 'sanctuary',
+          label: 'Interior',
+          still: 'assets/sanctuary.webp',
+          clip: 'assets/vid/sanctuary.mp4',
+          clipMobile: 'assets/vid/sanctuary-m.mp4',
+          accent: '#e0a068',
+          scroll: 1.5,
+          linger: 0.30,
+          eyebrow: 'Seamless Spatial Flow',
+          title: 'Light, Stone & Living Geometry.',
+          body: 'Glide across the reflecting pool into the double-height living gallery—every scroll pixel maps directly to a rendered frame.',
+          tags: ['PSNR Seam Checked', 'Static Web Bundle', 'Instant Seek']
+        },
+        {
+          id: 'horizon',
+          label: 'Twilight',
+          still: 'assets/horizon.webp',
+          clip: 'assets/vid/horizon.mp4',
+          clipMobile: 'assets/vid/horizon-m.mp4',
+          accent: '#d8a46f',
+          scroll: 1.4,
+          linger: 0.25,
+          eyebrow: 'Deploy Anywhere',
+          title: 'Built for Studios & Brands.',
+          body: 'Ship Apple-style 3D architectural storytelling as a lightweight static bundle on GitHub Pages, Vercel, or Cloudflare.',
+          tags: ['GitHub Pages Live', 'MIT Engine'],
+          cta: {
+            primary: { label: 'View Scroll-World Studio', href: 'https://github.com/hoangkts/scroll-world-landing' },
+            secondary: { label: 'Replay Fly-Through', href: '#top' }
+          }
+        }
+      ],
+      connectors: [
+        'assets/vid/conn1.mp4',
+        'assets/vid/conn2.mp4'
+      ],
+      connectorsMobile: [
+        'assets/vid/conn1-m.mp4',
+        'assets/vid/conn2-m.mp4'
+      ]
+    });
+
+    // Smooth replay when clicking #top links
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest('a[href="#top"]');
+      if (a) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  </script>
+</body>
+</html>
