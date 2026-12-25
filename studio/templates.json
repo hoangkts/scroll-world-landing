@@ -1,0 +1,55 @@
+{
+  "styles": {
+    "clay": {
+      "label": "Clay diorama (mặc định)",
+      "preamble": "Isometric low-poly 3D diorama floating as a small rounded island on a plain solid [BG_HEX] background with a soft contact shadow beneath it. Soft matte clay 3D render, rounded toy-model shapes, gentle warm studio lighting, soft long shadows, tilt-shift miniature look. Cohesive color palette of [PALETTE]. Highly detailed, centered composition, absolutely no text, no letters, no numbers, no logos.",
+      "tail": "Soft matte clay diorama style, rounded toy-model shapes, tilt-shift miniature, gentle warm light, cohesive palette of [PALETTE]"
+    },
+    "papercraft": {
+      "label": "Papercraft (giấy cắt lớp)",
+      "preamble": "Isometric layered paper-craft diorama floating as a small rounded island on a plain solid [BG_HEX] background with a soft contact shadow beneath it. Matte cardstock, clean die-cut edges, subtle drop shadows between layers, tilt-shift miniature look. Cohesive color palette of [PALETTE]. Highly detailed, centered composition, absolutely no text, no letters, no numbers, no logos.",
+      "tail": "Layered paper-craft diorama style, matte cardstock, clean die-cut edges, tilt-shift miniature, cohesive palette of [PALETTE]"
+    },
+    "toy": {
+      "label": "Đồ chơi bóng (glossy toy)",
+      "preamble": "Isometric glossy vinyl-toy diorama floating as a small rounded island on a plain solid [BG_HEX] background with a soft contact shadow beneath it. Smooth glossy plastic shading, soft rim light, collectible figurine style, tilt-shift miniature look. Cohesive color palette of [PALETTE]. Highly detailed, centered composition, absolutely no text, no letters, no numbers, no logos.",
+      "tail": "Glossy vinyl-toy diorama style, smooth plastic shading, soft rim light, tilt-shift miniature, cohesive palette of [PALETTE]"
+    },
+    "claymation": {
+      "label": "Claymation (đất nặn stop-motion)",
+      "preamble": "Isometric stop-motion clay set floating as a small rounded island on a plain solid [BG_HEX] background with a soft contact shadow beneath it. Visible thumbprints, handmade plasticine texture, soft studio softbox light, tilt-shift miniature look. Cohesive color palette of [PALETTE]. Highly detailed, centered composition, absolutely no text, no letters, no numbers, no logos.",
+      "tail": "Stop-motion clay style, handmade plasticine texture, soft softbox light, tilt-shift miniature, cohesive palette of [PALETTE]"
+    },
+    "neon": {
+      "label": "Neon về đêm",
+      "preamble": "Isometric miniature night scene floating as a small rounded island on a plain solid [BG_HEX] background with a soft contact shadow beneath it. Warm interior glow and neon signage, moody rim light, wet reflective ground, tilt-shift miniature look. Cohesive color palette of [PALETTE]. Highly detailed, centered composition, absolutely no text, no letters, no numbers, no logos.",
+      "tail": "Neon night miniature style, warm interior glow and neon signage, moody rim light, wet reflective ground, cohesive palette of [PALETTE]"
+    }
+  },
+  "still": "[PREAMBLE]\nSubject: [SUBJECT_PROMPT].\nWide 16:9 landscape, high resolution, centered composition, no text, no logos.",
+  "dive": "Single continuous cinematic camera move, no cuts. Begin high and far, looking down at the whole [SUBJECT_PROMPT] from outside like a tiny model. The camera slowly glides forward and descends toward [FOCAL_POINT], as if flying inside. As the camera pushes in, the roof and upper structure gently lift and open away to reveal the warm interior. [STYLE_TAIL]. Smooth, graceful, slow motion, subtle parallax. No text, no captions.",
+  "diveOpen": "Single continuous cinematic camera move, no cuts. Begin high and far, looking down at the whole [SUBJECT_PROMPT] from outside like a tiny model. The camera slowly glides forward and descends, then flies low across the scene toward [FOCAL_POINT], skimming gently over the details. [STYLE_TAIL]. Smooth, graceful, slow motion, subtle parallax. No text, no captions.",
+  "conn": "Single continuous cinematic camera move, no cuts. The camera smoothly pulls up and back out of [FROM_SUBJECT], rising into the sky, then glides forward across the connected miniature world and arrives above [TO_SUBJECT], beginning to descend toward it. One connected miniature world, seamless flowing aerial transition. [STYLE_TAIL]. Smooth graceful slow motion. No text, no captions.",
+  "connFinale": "Single continuous cinematic camera move, no cuts. The camera smoothly pulls up and back out of [FROM_SUBJECT], rising into the sky, then glides forward as the world dissolves toward a single giant [TO_SUBJECT] floating in soft [BG_HEX] space, arriving in front of it. Seamless flowing transition into the hero product. [STYLE_TAIL]. Smooth graceful slow motion. No text, no captions.",
+  "probe": "The camera slowly glides forward over the miniature scene, gentle parallax, smooth slow motion, no cuts. No text.",
+  "portraitClause": "Vertical portrait composition, the diorama centered with generous space above and below. ",
+  "flowSteps": {
+    "gemini": [
+      "Mở gemini.google.com và chọn chế độ tạo ảnh với model Nano Banana Pro.",
+      "Nhấn “Copy prompt” ở thẻ này rồi dán nguyên văn (tiếng Anh) vào ô chat và gửi.",
+      "Chọn khung ngang 16:9 và độ phân giải cao nhất nếu Gemini cho tùy chọn (prompt đã ghi rõ wide 16:9, high resolution).",
+      "Nhấn nút tải xuống trên chính ảnh kết quả để lấy file độ phân giải đầy đủ — không chụp màn hình, không kéo ảnh xem trước.",
+      "Kéo file vừa tải vào ô upload của thẻ này. Nếu ảnh lệch phong cách hay bố cục, nhấn “Tạo lại” kèm ghi chú — xem thêm docs/USER-GUIDE.md."
+    ],
+    "flow": [
+      "Mở labs.google/flow (đăng nhập tài khoản Google AI Ultra), tạo project mới hoặc mở project của chiến dịch này.",
+      "Chuyển chế độ nhập sang “Frames to Video” (Veo 3.1).",
+      "Tải frame đính kèm ở thẻ này về máy (“Tải frame đầu”, và “Tải frame cuối” nếu có), rồi đính frame đầu vào ô ảnh bắt đầu; nếu thẻ có frame cuối, đính vào ô ảnh kết thúc.",
+      "Nhấn “Copy prompt” và dán nguyên văn vào ô mô tả.",
+      "Trong cài đặt đầu ra chọn tỷ lệ 16:9 và chất lượng cao nhất / 1080p, rồi nhấn tạo — clip Flow luôn ra dài 8 giây.",
+      "Riêng thẻ “Bản dọc” (khi dự án bật bản mobile 9:16): chọn tỷ lệ 9:16 trong Flow, và đính đúng canvas/frame dọc tải từ chính thẻ đó — không dùng lại file ngang của thẻ desktop.",
+      "Tải video kết quả về máy (bản chất lượng cao nhất) và kéo vào ô upload của thẻ này.",
+      "Nếu frame đầu clip lệch so với ảnh gốc, hoặc video có watermark chìm góc phải, hãy tạo lại (re-generate) — cách xử lý chi tiết trong docs/USER-GUIDE.md."
+    ]
+  }
+}

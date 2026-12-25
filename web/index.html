@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Scroll-World Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="offline-banner" class="offline-banner hidden" role="alert">
+    Mất kết nối máy chủ — đang thử kết nối lại… Hãy chắc chắn <code>python3 server.py</code> đang chạy.
+  </div>
+
+  <header id="topbar" class="topbar"></header>
+
+  <main id="app" class="app">
+    <div class="boot-note">Đang tải Scroll-World Studio…</div>
+  </main>
+
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Ứng dụng cần JavaScript để hoạt động. Hãy bật JavaScript rồi tải lại trang.</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
