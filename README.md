@@ -1,5 +1,6 @@
 # Scroll-World Landing Studio — Interactive 3D/Video Scroll Websites
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-d8a46f?style=flat)](https://hoangkts.github.io/scroll-world-landing/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python)](https://www.python.org/)
 [![FFmpeg](https://img.shields.io/badge/Pipeline-FFmpeg%20%2B%20ffprobe%20%2B%20PSNR-green)](https://ffmpeg.org/)
 [![Output](https://img.shields.io/badge/Output-Static%20Web%20Bundle-orange)](#quick-start)
@@ -9,7 +10,20 @@
 
 It automates every deterministic engineering step around AI image/video generation: generating structured **job tickets** (ready-to-paste prompts + handoff frames), verifying generated clips with **`ffprobe` and PSNR seam checks**, extracting handoff frames with **`ffmpeg`**, encoding optimized scroll-scrubbable video assets, and assembling a deployable **static website bundle**.
 
-> **Live Demo / GIF Slot:** *Embed a 15-second scroll-through recording of a sample architectural or product landing page and link to a Vercel/GitHub Pages preview.*
+### Live Interactive Demo — Modern Pavilion (Scroll-Driven 3D Experience)
+
+**[Launch Live Interactive Demo → https://hoangkts.github.io/scroll-world-landing/](https://hoangkts.github.io/scroll-world-landing/)**
+
+Scroll smoothly through a cantilevered cliffside architectural pavilion rendered into keyframe-optimized H.264 streams—zero WebGL runtime required in the browser, mobile-optimized, deployed as a lightweight static bundle on GitHub Pages.
+
+![Modern Pavilion — Scroll-Driven 3D Experience Demo](docs/media/scroll-world-demo.gif)
+
+<details>
+<summary>High-Resolution Hero Frame (1280×720)</summary>
+
+![Modern Pavilion Hero Frame](docs/media/scroll-world-hero.png)
+
+</details>
 
 ---
 
